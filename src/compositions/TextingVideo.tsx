@@ -1,5 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { scene001 } from "../scenes/scene-001";
+import { scene002 } from "../scenes/scene-002";
 import { getTheme } from "../themes";
 import { compileTimeline } from "../timeline/compileTimeline";
 import { getStateAtFrame } from "../timeline/getStateAtFrame";
@@ -11,7 +11,7 @@ export type TextingVideoProps = {
 };
 
 export const defaultTextingVideoProps: TextingVideoProps = {
-  scene: scene001,
+  scene: scene002,
 };
 
 export const TextingVideo: React.FC<TextingVideoProps> = ({ scene }) => {
