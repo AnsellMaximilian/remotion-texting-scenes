@@ -11,7 +11,7 @@ export const scene002: ConversationScene = {
   actions: [
     {
       type: "receive",
-      text: "So about how much would I have to pay you think?",
+      text: "So what do I owe you for the site?",
     },
     { type: "pause", durationMs: 1350 },
     { type: "type", text: "Hey, my rate is", speedMsPerCharacter: 92 },
