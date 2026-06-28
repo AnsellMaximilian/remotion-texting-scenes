@@ -9,6 +9,7 @@ import type {
 const DEFAULT_TYPE_MS = 58;
 const DEFAULT_BACKSPACE_MS = 42;
 const MESSAGE_ACTION_MS = 260;
+const TAP_ACTION_MS = 720;
 const END_HOLD_MS = 1200;
 
 const msToFrames = (ms: number, fps: number) =>
@@ -31,6 +32,10 @@ const actionDuration = (action: ConversationAction, fps: number) => {
 
   if (action.type === "pause" || action.type === "typing-indicator") {
     return msToFrames(action.durationMs, fps);
+  }
+
+  if (action.type === "tap-message") {
+    return msToFrames(action.durationMs ?? TAP_ACTION_MS, fps);
   }
 
   return msToFrames(MESSAGE_ACTION_MS, fps);
@@ -67,6 +72,7 @@ export const compileTimeline = (
           text: draft,
           frame: startFrame,
           readReceipt: action.readReceipt ?? "Delivered",
+          linkPreview: action.linkPreview,
         },
       ];
       draft = "";
@@ -81,6 +87,7 @@ export const compileTimeline = (
           text: action.text,
           frame: startFrame,
           timestamp: action.timestamp,
+          linkPreview: action.linkPreview,
         },
       ];
     }

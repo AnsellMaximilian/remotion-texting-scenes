@@ -1,5 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { scene002 } from "../scenes/scene-002";
+import { scene003 } from "../scenes/scene-003";
 import { getTheme } from "../themes";
 import { compileTimeline } from "../timeline/compileTimeline";
 import { getStateAtFrame } from "../timeline/getStateAtFrame";
@@ -11,7 +11,7 @@ export type TextingVideoProps = {
 };
 
 export const defaultTextingVideoProps: TextingVideoProps = {
-  scene: scene002,
+  scene: scene003,
 };
 
 export const TextingVideo: React.FC<TextingVideoProps> = ({ scene }) => {
@@ -32,7 +32,7 @@ export const TextingVideo: React.FC<TextingVideoProps> = ({ scene }) => {
       <PhoneScreen
         contact={scene.contact}
         state={state}
-        showKeyboard={scene.showKeyboard ?? true}
+        showKeyboard={scene.showKeyboard ?? false}
         showTimestamps={scene.showTimestamps ?? false}
         theme={theme}
       />

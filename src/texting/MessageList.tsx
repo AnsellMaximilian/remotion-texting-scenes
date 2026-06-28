@@ -41,6 +41,9 @@ export const MessageList: React.FC<MessageListProps> = ({
             key={message.id}
             message={message}
             showTimestamp={showTimestamps}
+            tapProgress={
+              state.tappedMessageId === message.id ? state.tapProgress : undefined
+            }
             theme={theme}
           />
         ))}

@@ -7,7 +7,6 @@ export const scene001: ConversationScene = {
     avatarInitials: "S",
   },
   theme: "cinematic",
-  showKeyboard: true,
   showTimestamps: true,
   actions: [
     { type: "type", text: "Are you still coming tonight?" },

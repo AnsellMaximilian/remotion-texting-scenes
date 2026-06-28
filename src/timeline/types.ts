@@ -6,13 +6,31 @@ export type Contact = {
   avatarInitials?: string;
 };
 
+export type LinkPreview = {
+  url: string;
+  title: string;
+  description?: string;
+  image?: string;
+  siteName?: string;
+};
+
 export type ConversationAction =
   | { type: "type"; text: string; speedMsPerCharacter?: number }
   | { type: "pause"; durationMs: number }
   | { type: "backspace"; characters: number; speedMsPerCharacter?: number }
-  | { type: "send"; readReceipt?: string }
-  | { type: "receive"; text: string; timestamp?: string }
-  | { type: "typing-indicator"; durationMs: number };
+  | { type: "send"; readReceipt?: string; linkPreview?: LinkPreview }
+  | {
+      type: "receive";
+      text: string;
+      timestamp?: string;
+      linkPreview?: LinkPreview;
+    }
+  | { type: "typing-indicator"; durationMs: number }
+  | {
+      type: "tap-message";
+      target: "last" | "last-sent" | "last-received" | string;
+      durationMs?: number;
+    };
 
 export type ConversationScene = {
   contact: Contact;
@@ -29,6 +47,7 @@ export type Message = {
   frame: number;
   timestamp?: string;
   readReceipt?: string;
+  linkPreview?: LinkPreview;
 };
 
 export type FrameState = {
@@ -36,6 +55,8 @@ export type FrameState = {
   messages: Message[];
   typingIndicatorVisible: boolean;
   cursorVisible: boolean;
+  tappedMessageId?: string;
+  tapProgress?: number;
 };
 
 export type TimelineSegment = {

@@ -11,6 +11,32 @@ const activeSegmentAtFrame = (
     (segment) => frame >= segment.startFrame && frame < segment.endFrame,
   );
 
+const resolveTapTarget = (
+  segment: TimelineSegment,
+): string | undefined => {
+  if (segment.action.type !== "tap-message") {
+    return undefined;
+  }
+
+  if (segment.action.target === "last") {
+    return segment.messagesBefore[segment.messagesBefore.length - 1]?.id;
+  }
+
+  if (segment.action.target === "last-sent") {
+    return [...segment.messagesBefore]
+      .reverse()
+      .find((message) => message.side === "sent")?.id;
+  }
+
+  if (segment.action.target === "last-received") {
+    return [...segment.messagesBefore]
+      .reverse()
+      .find((message) => message.side === "received")?.id;
+  }
+
+  return segment.action.target;
+};
+
 export const getStateAtFrame = (
   timeline: CompiledTimeline,
   frame: number,
@@ -71,6 +97,17 @@ export const getStateAtFrame = (
       messages: messagesBefore,
       typingIndicatorVisible: true,
       cursorVisible,
+    };
+  }
+
+  if (action.type === "tap-message") {
+    return {
+      draftText: draftBefore,
+      messages: messagesBefore,
+      typingIndicatorVisible: false,
+      cursorVisible,
+      tappedMessageId: resolveTapTarget(segment),
+      tapProgress: progress,
     };
   }
 

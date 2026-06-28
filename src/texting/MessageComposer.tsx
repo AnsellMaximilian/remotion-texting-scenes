@@ -28,8 +28,8 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
           minHeight: 64,
           borderRadius: 32,
           display: "flex",
-          alignItems: "center",
-          padding: "0 18px 0 24px",
+          alignItems: "flex-end",
+          padding: "15px 16px 15px 24px",
           gap: 14,
         }}
       >
@@ -40,6 +40,10 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
             lineHeight: 1.15,
             flex: 1,
             minWidth: 0,
+            maxWidth: "100%",
+            overflowWrap: "anywhere",
+            wordBreak: "break-word",
+            whiteSpace: "pre-wrap",
           }}
         >
           {state.draftText || "Message"}
@@ -60,6 +64,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
           style={{
             width: 44,
             height: 44,
+            flexShrink: 0,
             borderRadius: 22,
             backgroundColor: theme.sentBubble.backgroundColor,
             color: theme.sentText,
